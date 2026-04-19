@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amara Diamban — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-pale: #F5E8C0;
+  --gold-deep: #A07830;
+  --gold-shimmer: #FFE09A;
+  --white: #FFFFFF;
+  --off-white: #FAF8F3;
+  --cream: #F2ECD8;
+  --dark: #1A1208;
+  --dark-mid: #2C200A;
+  --text-dark: #1A1208;
+  --text-mid: #5C4A1E;
+  --text-light: #9A835A;
+  --border: rgba(201,168,76,0.2);
+  --border-strong: rgba(201,168,76,0.45);
+  --shadow-gold: rgba(201,168,76,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 64px;
+  height: 72px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 700;
+  color: var(--gold-deep);
+  letter-spacing: 2px;
+}
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--text-mid); text-decoration: none;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1px;
+  background: var(--gold); transform: scaleX(0); transition: transform 0.2s;
+}
+.nav-links a:hover { color: var(--gold-deep); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  padding: 10px 24px; border-radius: 4px;
+  background: var(--gold); color: var(--dark);
+  font-size: 13px; font-weight: 600; text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.nav-cta:hover {
+  background: var(--gold-deep); color: var(--white);
+  transform: translateY(-1px); box-shadow: 0 6px 20px var(--shadow-gold);
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 100px 64px 60px;
+  position: relative; overflow: hidden;
+  background: var(--off-white);
+}
+
+/* diagonal split */
+.hero::before {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 50%;
+  background: var(--dark);
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* ornament lines */
+.hero::after {
+  content: '';
+  position: absolute; left: 64px; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+
+.hero-left { position: relative; z-index: 1; padding-right: 60px; }
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 28px;
+  animation: fadeRight 0.7s ease both;
+}
+.hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+.hero-eyebrow span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gold-deep); letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(54px, 6.5vw, 88px);
+  font-weight: 700; line-height: 0.95;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+  animation: fadeRight 0.7s ease 0.1s both;
+}
+.hero h1 em {
+  font-style: italic; color: var(--gold);
+  display: block;
+}
+
+.hero-role {
+  font-size: 15px; font-weight: 500; letter-spacing: 1px;
+  color: var(--text-mid); text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeRight 0.7s ease 0.2s both;
+}
+
+.hero-desc {
+  font-size: 15px; color: var(--text-light); line-height: 1.85;
+  max-width: 440px; margin-bottom: 40px;
+  animation: fadeRight 0.7s ease 0.3s both;
+  border-left: 2px solid var(--gold-pale); padding-left: 20px;
+}
+
+.hero-ctas {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeRight 0.7s ease 0.4s both;
+}
+.btn-gold {
+  padding: 15px 36px; border-radius: 4px;
+  background: var(--gold); color: var(--dark);
+  font-weight: 600; font-size: 14px; letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px var(--shadow-gold);
+}
+.btn-gold:hover {
+  background: var(--gold-deep); color: var(--white);
+  transform: translateY(-2px); box-shadow: 0 8px 32px rgba(160,120,48,0.35);
+}
+.btn-ghost {
+  padding: 15px 36px; border-radius: 4px;
+  border: 1.5px solid var(--gold); color: var(--gold-deep);
+  font-weight: 500; font-size: 14px; letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.btn-ghost:hover {
+  background: var(--gold); color: var(--dark);
+}
+
+/* HERO RIGHT — dark panel */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding-left: 48px;
+}
+
+.hero-avatar-wrap {
+  position: relative; margin-bottom: 40px;
+  animation: fadeLeft 0.8s ease 0.3s both;
+}
+.hero-avatar {
+  width: 180px; height: 180px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-pale) 0%, var(--cream) 100%);
+  border: 3px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 700; color: var(--gold-deep);
+  box-shadow: 0 0 0 8px rgba(201,168,76,0.12), 0 20px 60px rgba(0,0,0,0.4);
+}
+.hero-avatar-ring {
+  position: absolute; inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+.hero-avatar-ring2 {
+  position: absolute; inset: -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.12);
+}
+
+.hero-stats-dark {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 8px; overflow: hidden;
+  animation: fadeLeft 0.8s ease 0.5s both;
+  width: 100%;
+}
+.stat-dark {
+  background: rgba(255,255,255,0.04);
+  padding: 20px 16px; text-align: center;
+}
+.stat-dark-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 700; color: var(--gold);
+  line-height: 1;
+}
+.stat-dark-label {
+  font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* availability badge */
+.hero-avail {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 28px;
+  padding: 10px 20px;
+  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 100px;
+  animation: fadeLeft 0.8s ease 0.6s both;
+}
+.avail-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,0.6);
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.hero-avail span { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 400; }
+
+@keyframes fadeRight { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:translateX(0)} }
+@keyframes fadeLeft  { from{opacity:0;transform:translateX(28px)}  to{opacity:1;transform:translateX(0)} }
+@keyframes fadeUp    { from{opacity:0;transform:translateY(24px)}  to{opacity:1;transform:translateY(0)} }
+
+/* ─── SECTION BASE ─── */
+section { padding: 100px 0; }
+.container { max-width: 1160px; margin: 0 auto; padding: 0 64px; }
+
+.section-label {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 14px;
+}
+.section-label-line { width: 32px; height: 1px; background: var(--gold); }
+.section-label span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gold-deep); letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 54px); font-weight: 700;
+  line-height: 1.1; margin-bottom: 56px; color: var(--text-dark);
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-title-white { color: var(--white); }
+.section-title-white em { color: var(--gold-light); }
+
+/* ─── SKILLS ─── */
+.skills-section { background: var(--off-white); }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.skill-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 28px;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.skill-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-shimmer));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.skill-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px var(--shadow-gold); border-color: var(--border-strong); }
+.skill-card:hover::before { transform: scaleX(1); }
+.skill-icon {
+  width: 48px; height: 48px; border-radius: 10px;
+  background: var(--gold-pale); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 16px;
+}
+.skill-card h3 { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+.skill-card p { font-size: 13px; color: var(--text-light); line-height: 1.7; margin-bottom: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 3px; padding: 3px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gold-deep);
+}
+
+/* ─── PROJECTS ─── */
+.projects-section { background: var(--dark); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+
+.project-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.18);
+  border-radius: 10px; padding: 32px;
+  position: relative; overflow: hidden;
+  transition: transform 0.25s, border-color 0.25s, background 0.25s;
+}
+.project-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(255,255,255,0.07);
+}
+
+.project-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 700;
+  color: rgba(201,168,76,0.12);
+  position: absolute; top: 16px; right: 24px;
+  line-height: 1; user-select: none;
+}
+.project-year-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gold); letter-spacing: 2px;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 3px; padding: 3px 10px;
+  margin-bottom: 16px;
+}
+.project-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; color: var(--white);
+  margin-bottom: 12px; line-height: 1.25;
+}
+.project-card p { font-size: 13.5px; color: rgba(255,255,255,0.5); line-height: 1.75; margin-bottom: 20px; }
+.project-details { list-style: none; margin-bottom: 20px; }
+.project-details li {
+  font-size: 13px; color: rgba(255,255,255,0.6);
+  padding: 5px 0; display: flex; gap: 10px; align-items: flex-start;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.project-details li:last-child { border-bottom: none; }
+.project-details li::before {
+  content: '◆'; color: var(--gold); font-size: 7px;
+  flex-shrink: 0; margin-top: 6px;
+}
+.project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.project-tag {
+  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 3px; padding: 3px 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gold-light);
+}
+
+/* ─── FORMATION ─── */
+.formation-section { background: var(--off-white); }
+.formation-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+.formation-side-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--text-mid); line-height: 1.4;
+  position: sticky; top: 100px;
+}
+.timeline { position: relative; }
+.timeline::before {
+  content: ''; position: absolute; left: 20px; top: 8px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+}
+.tl-item { display: flex; gap: 32px; margin-bottom: 48px; position: relative; }
+.tl-dot-wrap {
+  flex-shrink: 0; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--white); border: 1.5px solid var(--gold);
+  border-radius: 50%; position: relative; z-index: 1;
+  box-shadow: 0 0 0 4px rgba(201,168,76,0.1);
+}
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.tl-body { padding-top: 8px; }
+.tl-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--gold); letter-spacing: 1.5px;
+  margin-bottom: 6px;
+}
+.tl-title { font-size: 17px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+.tl-sub { font-size: 14px; color: var(--gold-deep); font-style: italic; margin-bottom: 8px; }
+.tl-desc { font-size: 13.5px; color: var(--text-light); line-height: 1.75; }
+
+/* ─── CONTACT ─── */
+.contact-section { background: var(--dark); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+.contact-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-style: italic; color: rgba(255,255,255,0.4);
+  margin-bottom: 40px; line-height: 1.6;
+}
+.contact-item { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 24px; }
+.contact-icon-wrap {
+  width: 48px; height: 48px; flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.contact-label-text { font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.contact-val { font-size: 15px; font-weight: 500; color: var(--white); }
+.contact-val a { color: var(--gold-light); text-decoration: none; transition: color 0.2s; }
+.contact-val a:hover { color: var(--gold-shimmer); }
+
+.contact-box {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 10px; padding: 36px;
+}
+.contact-box-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 600; color: var(--white); margin-bottom: 20px;
+}
+.qualities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+.quality-item {
+  display: flex; gap: 10px; align-items: center;
+  font-size: 13.5px; color: rgba(255,255,255,0.65);
+}
+.quality-item::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+
+.langs-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.lang-badge {
+  padding: 8px 18px; border-radius: 100px;
+  background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.lang-name { font-size: 13px; font-weight: 600; color: var(--white); }
+.lang-lvl { font-size: 10px; color: var(--gold); font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; }
+
+.divider { width: 100%; height: 1px; background: rgba(201,168,76,0.15); margin: 24px 0; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--dark-mid); border-top: 1px solid rgba(201,168,76,0.15);
+  padding: 32px 64px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 700; color: var(--gold);
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+
+/* ─── ORNAMENTS ─── */
+.ornament-corner {
+  position: absolute;
+  width: 60px; height: 60px;
+}
+.ornament-corner::before, .ornament-corner::after { content: ''; position: absolute; background: var(--gold); }
+.ornament-tl { top: 32px; left: 32px; }
+.ornament-tl::before { top: 0; left: 0; width: 1px; height: 30px; }
+.ornament-tl::after  { top: 0; left: 0; width: 30px; height: 1px; }
+.ornament-br { bottom: 32px; right: 32px; }
+.ornament-br::before { bottom: 0; right: 0; width: 1px; height: 30px; }
+.ornament-br::after  { bottom: 0; right: 0; width: 30px; height: 1px; }
+
+/* ─── GOLD DIVIDER SECTION ─── */
+.gold-strip {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-shimmer), var(--gold), transparent);
+}
+
+/* ─── SKILLS BARS in hero card ─── */
+.skill-bar-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.skill-bar-label { font-size: 12px; color: rgba(255,255,255,0.6); min-width: 110px; }
+.skill-bar { flex: 1; height: 3px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; margin: 0 12px; }
+.skill-bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-shimmer)); }
+.skill-bar-pct { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gold); min-width: 28px; text-align: right; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+  .hero::before { display: none; }
+  .hero::after { display: none; }
+  .hero-left { padding-right: 0; }
+  .hero-right { display: none; }
+  .container { padding: 0 24px; }
+  .formation-inner { grid-template-columns: 1fr; gap: 24px; }
+  .formation-side-title { position: static; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px; }
+}
+
+/* ─── REVEAL ANIMATION (JS-driven) ─── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A<span>D</span></div>
+  <ul class="nav-links">
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:amaradiamban10@gmail.com" class="nav-cta">Me contacter</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="ornament-corner ornament-tl"></div>
+  <div class="ornament-corner ornament-br" style="position:absolute;z-index:2;"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Étudiant en Réseaux Informatiques — ISI Dakar</span>
+    </div>
+
+    <h1>Amara<br><em>Diamban</em></h1>
+
+    <p class="hero-role">Assistant Administration Système &amp; Réseau</p>
+
+    <p class="hero-desc">
+      Passionné par les technologies de l'information, j'ai développé une solide expertise en administration système, réseau et infrastructure hybride. Je cherche à contribuer à des projets ambitieux et à continuer à évoluer dans ce domaine.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#projets" class="btn-gold">Voir mes projets</a>
+      <a href="#contact" class="btn-ghost">Me contacter</a>
+    </div>
+
+    <div style="margin-top:56px;padding-top:32px;border-top:1px solid var(--border);display:flex;gap:40px;">
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--gold);line-height:1;">5+</div>
+        <div style="font-size:12px;color:var(--text-light);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;">Projets réalisés</div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--gold);line-height:1;">3</div>
+        <div style="font-size:12px;color:var(--text-light);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;">Langues parlées</div>
+      </div>
+      <div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--gold);line-height:1;">3</div>
+        <div style="font-size:12px;color:var(--text-light);margin-top:4px;text-transform:uppercase;letter-spacing:0.5px;">Ans de formation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT — dark diagonal panel -->
+  <div class="hero-right">
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar-ring2"></div>
+      <div class="hero-avatar-ring"></div>
+      <div class="hero-avatar">AD</div>
+    </div>
+
+    <div style="width:100%;padding:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.2);border-radius:8px;margin-bottom:20px;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;">Niveaux de maîtrise</div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Linux Admin</span><div class="skill-bar"><div class="skill-bar-fill" data-w="85" style="width:0%"></div></div><span class="skill-bar-pct">85%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Virtualisation</span><div class="skill-bar"><div class="skill-bar-fill" data-w="82" style="width:0%"></div></div><span class="skill-bar-pct">82%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Windows Server</span><div class="skill-bar"><div class="skill-bar-fill" data-w="80" style="width:0%"></div></div><span class="skill-bar-pct">80%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">Réseaux TCP/IP</span><div class="skill-bar"><div class="skill-bar-fill" data-w="78" style="width:0%"></div></div><span class="skill-bar-pct">78%</span></div>
+      <div class="skill-bar-row"><span class="skill-bar-label">VoIP / Asterisk</span><div class="skill-bar"><div class="skill-bar-fill" data-w="72" style="width:0%"></div></div><span class="skill-bar-pct">72%</span></div>
+      <div class="skill-bar-row" style="margin-bottom:0"><span class="skill-bar-label">Dev Web</span><div class="skill-bar"><div class="skill-bar-fill" data-w="68" style="width:0%"></div></div><span class="skill-bar-pct">68%</span></div>
+    </div>
+
+    <div class="hero-avail">
+      <div class="avail-dot"></div>
+      <span>Disponible pour stage / alternance</span>
+    </div>
+  </div>
+</section>
+
+<div class="gold-strip"></div>
+
+<!-- COMPETENCES -->
+<section id="competences" class="skills-section">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="section-label-line"></div>
+      <span>01 — Compétences</span>
+    </div>
+    <h2 class="section-title reveal">Expertise <em>technique</em></h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🐧</div>
+        <h3>Systèmes d'Exploitation</h3>
+        <p>Administration de systèmes Linux et Windows Server en environnement de production et virtualisation.</p>
+        <div class="tags">
+          <span class="tag">Debian</span><span class="tag">Ubuntu</span><span class="tag">Rocky Linux</span><span class="tag">CentOS</span><span class="tag">Win Server 2022</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <h3>Services Réseau</h3>
+        <p>Configuration et gestion des services réseau critiques pour les infrastructures d'entreprise.</p>
+        <div class="tags">
+          <span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">FTP</span><span class="tag">LDAP</span><span class="tag">SSH</span><span class="tag">Samba</span><span class="tag">NTP</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🖥️</div>
+        <h3>Serveurs Web &amp; BDD</h3>
+        <p>Déploiement, configuration et optimisation de serveurs web et bases de données.</p>
+        <div class="tags">
+          <span class="tag">Apache</span><span class="tag">Nginx</span><span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">WordPress</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📞</div>
+        <h3>Téléphonie &amp; VoIP</h3>
+        <p>Mise en place de solutions de téléphonie sur IP pour les centres d'appel en entreprise.</p>
+        <div class="tags">
+          <span class="tag">Asterisk</span><span class="tag">SIP</span><span class="tag">ToIP/VoIP</span><span class="tag">Centre d'Appel</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📧</div>
+        <h3>Messagerie d'Entreprise</h3>
+        <p>Administration de serveurs de messagerie email et messagerie instantanée unifiées.</p>
+        <div class="tags">
+          <span class="tag">Exchange</span><span class="tag">HmailServer</span><span class="tag">Openfire</span><span class="tag">Spark</span><span class="tag">XMPP</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔐</div>
+        <h3>Annuaires &amp; Identités</h3>
+        <p>Gestion centralisée des identités et synchronisation d'annuaires en environnement hybride.</p>
+        <div class="tags">
+          <span class="tag">OpenLDAP</span><span class="tag">ADDS</span><span class="tag">Active Directory</span><span class="tag">LDAP Sync</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">💻</div>
+        <h3>Développement</h3>
+        <p>Développement web full-stack et scripting pour l'automatisation des tâches système.</p>
+        <div class="tags">
+          <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">Java</span><span class="tag">Shell</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">⚙️</div>
+        <h3>Virtualisation &amp; Outils</h3>
+        <p>Gestion d'environnements virtualisés et des outils de développement professionnels.</p>
+        <div class="tags">
+          <span class="tag">VirtualBox</span><span class="tag">VMware</span><span class="tag">VS Code</span><span class="tag">IntelliJ IDEA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-strip"></div>
+
+<!-- PROJETS -->
+<section id="projets" class="projects-section">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="section-label-line" style="background:rgba(201,168,76,0.5);"></div>
+      <span style="color:var(--gold-light);">02 — Projets Académiques</span>
+    </div>
+    <h2 class="section-title section-title-white reveal">Réalisations <em>techniques</em></h2>
+
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-number">01</div>
+        <div class="project-year-badge">2024</div>
+        <h3>Infrastructure Serveur Complète Linux</h3>
+        <p>Déploiement d'une infrastructure complète sous Debian &amp; Rocky Linux — du réseau à la supervision, avec sécurisation avancée.</p>
+        <ul class="project-details">
+          <li>Services DHCP, DNS, SSH, Samba, Apache, MySQL</li>
+          <li>Sécurisation par Firewall et authentification SSH par clés</li>
+          <li>Monitoring et supervision des services en temps réel</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Debian</span><span class="project-tag">Rocky Linux</span><span class="project-tag">Bash</span><span class="project-tag">MySQL</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">02</div>
+        <div class="project-year-badge">2024</div>
+        <h3>Environnement Windows Server 2022</h3>
+        <p>Configuration complète d'un environnement d'entreprise Microsoft avec Active Directory et gestion avancée des politiques de groupe.</p>
+        <ul class="project-details">
+          <li>Active Directory, DHCP et DNS intégrés</li>
+          <li>Serveur web IIS et politiques de groupe (GPO)</li>
+          <li>Stratégie de sauvegarde automatisée</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Windows Server 2022</span><span class="project-tag">AD</span><span class="project-tag">IIS</span><span class="project-tag">GPO</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">03</div>
+        <div class="project-year-badge">2025</div>
+        <h3>Centre d'Appel ToIP avec CDR</h3>
+        <p>Mise en place d'une solution de téléphonie sur IP complète pour centre d'appel avec statistiques et enregistrement des appels.</p>
+        <ul class="project-details">
+          <li>Solution basée sur Asterisk et MySQL</li>
+          <li>Interface web de gestion et supervision</li>
+          <li>Files d'attente, enregistrement et statistiques CDR</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Asterisk</span><span class="project-tag">MySQL</span><span class="project-tag">SIP</span><span class="project-tag">PHP</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">04</div>
+        <div class="project-year-badge">2026</div>
+        <h3>Serveur de Messagerie Exchange &amp; Openfire</h3>
+        <p>Déploiement d'un environnement de messagerie d'entreprise unifié sur Windows Server 2022 — email institutionnel et messagerie instantanée intégrés.</p>
+        <ul class="project-details">
+          <li>Installation et configuration de Microsoft Exchange Server</li>
+          <li>Serveur de messagerie instantanée Openfire avec client Spark</li>
+          <li>Gestion des boîtes mail, groupes de distribution et politiques</li>
+          <li>Intégration Active Directory — authentification SSO unifiée</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">Exchange</span><span class="project-tag">Openfire</span><span class="project-tag">Spark</span><span class="project-tag">XMPP</span><span class="project-tag">Win 2022</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-number">05</div>
+        <div class="project-year-badge">2026</div>
+        <h3>Synchronisation OpenLDAP ↔ Active Directory</h3>
+        <p>Configuration d'une synchronisation entre un annuaire OpenLDAP sous Linux et un Active Directory sous Windows — infrastructure hybride d'entreprise cross-platform.</p>
+        <ul class="project-details">
+          <li>Installation et structuration d'OpenLDAP (DIT, schemas, OUs)</li>
+          <li>Configuration de l'ADDS (Active Directory Domain Services)</li>
+          <li>Synchronisation des identités entre les deux annuaires</li>
+          <li>Gestion unifiée des utilisateurs et droits d'accès cross-platform</li>
+        </ul>
+        <div class="project-tags">
+          <span class="project-tag">OpenLDAP</span><span class="project-tag">ADDS</span><span class="project-tag">Linux</span><span class="project-tag">Win Server</span><span class="project-tag">LDAP Sync</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="gold-strip"></div>
+
+<!-- FORMATION -->
+<section id="formation" class="formation-section">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="section-label-line"></div>
+      <span>03 — Formation</span>
+    </div>
+    <h2 class="section-title reveal">Parcours <em>académique</em></h2>
+    <div class="formation-inner">
+      <div class="formation-side-title reveal">
+        Un parcours scientifique rigoureux,<br>tourné vers l'expertise réseau &amp; systèmes.
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-body">
+            <div class="tl-meta">2023 — 2026</div>
+            <div class="tl-title">Licence Professionnelle en Réseaux Informatiques</div>
+            <div class="tl-sub">Institut Supérieur d'Informatique (ISI) — Dakar</div>
+            <div class="tl-desc">3ème année en cours. Spécialisation en assistance et administration système et réseau, développement web. Acquisition d'une expertise pratique sur des environnements réels d'entreprise.</div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-body">
+            <div class="tl-meta">2022 — 2023</div>
+            <div class="tl-title">Licence Mathématiques, Physique et Informatique (MPI)</div>
+            <div class="tl-sub">Université Cheikh Anta Diop (UCAD) — Dakar</div>
+            <div class="tl-desc">Formation scientifique pluridisciplinaire renforçant les fondements en mathématiques, physique et informatique théorique.</div>
+          </div>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+          <div class="tl-body">
+            <div class="tl-meta">2021 — 2022</div>
+            <div class="tl-title">Baccalauréat Série S2</div>
+            <div class="tl-sub">Lycée des Parcelles Assainies Unité 14 (LPA 14) — Dakar</div>
+            <div class="tl-desc">Baccalauréat scientifique, spécialisation Sciences de la Vie et de la Terre. Socle solide en sciences appliquées.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-strip"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-label reveal">
+      <div class="section-label-line" style="background:rgba(201,168,76,0.5);"></div>
+      <span style="color:var(--gold-light);">04 — Contact</span>
+    </div>
+    <h2 class="section-title section-title-white reveal">Entrons en <em>contact</em></h2>
+
+    <div class="contact-grid">
+      <div>
+        <p class="contact-tagline reveal">"La meilleure façon de prédire l'avenir, c'est de l'inventer — une infrastructure à la fois."</p>
+
+        <div class="contact-item reveal">
+          <div class="contact-icon-wrap">📱</div>
+          <div>
+            <div class="contact-label-text">Téléphone</div>
+            <div class="contact-val"><a href="tel:+221776726006">+221 77 672-60-06</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon-wrap">✉️</div>
+          <div>
+            <div class="contact-label-text">Email</div>
+            <div class="contact-val"><a href="mailto:amaradiamban10@gmail.com">amaradiamban10@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon-wrap">📍</div>
+          <div>
+            <div class="contact-label-text">Localisation</div>
+            <div class="contact-val">Dakar, Sénégal</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon-wrap">🔗</div>
+          <div>
+            <div class="contact-label-text">LinkedIn</div>
+            <div class="contact-val"><a href="https://linkedin.com/in/amaradiamban10" target="_blank">linkedin.com/in/amaradiamban10</a></div>
+          </div>
+        </div>
+
+        <div class="divider reveal"></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;" class="reveal">Langues</div>
+        <div class="langs-row reveal">
+          <div class="lang-badge"><span class="lang-name">Wolof</span><span class="lang-lvl">Natif</span></div>
+          <div class="lang-badge"><span class="lang-name">Français</span><span class="lang-lvl">Courant</span></div>
+          <div class="lang-badge"><span class="lang-name">Anglais</span><span class="lang-lvl">Intermédiaire</span></div>
+        </div>
+      </div>
+
+      <div class="contact-box reveal">
+        <div class="contact-box-title">Qualités professionnelles</div>
+        <div class="qualities-grid">
+          <div class="quality-item">Compréhension rapide</div>
+          <div class="quality-item">Esprit d'équipe</div>
+          <div class="quality-item">Rigueur et méthode</div>
+          <div class="quality-item">Adaptabilité</div>
+          <div class="quality-item">Autonomie</div>
+          <div class="quality-item">Apprentissage continu</div>
+        </div>
+        <div class="divider"></div>
+        <p style="font-size:14px;color:rgba(255,255,255,0.45);line-height:1.8;margin-bottom:24px;">Disponible pour un stage, une alternance ou un premier poste en administration système &amp; réseau. Motivé, rigoureux et prêt à relever de nouveaux défis techniques.</p>
+        <a href="mailto:amaradiamban10@gmail.com" class="btn-gold" style="display:inline-block;">Envoyer un message ✉️</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Amara Diamban</div>
+  <div class="footer-copy">© 2026 · Dakar, Sénégal · Tous droits réservés</div>
+  <div class="footer-links">
+    <a href="mailto:amaradiamban10@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/amaradiamban10" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Skill bars animate on load
+setTimeout(() => {
+  document.querySelectorAll('.skill-bar-fill[data-w]').forEach(el => {
+    el.style.transition = 'width 1.2s cubic-bezier(0.4,0,0.2,1)';
+    el.style.width = el.dataset.w + '%';
+  });
+}, 500);
+</script>
+</body>
+</html>
